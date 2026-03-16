@@ -1,157 +1,212 @@
-/* ancho del sitio */
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
 :root {
-    --dm1: #041c32;
-    --dm2: #04293a;
-    --dm3: #064663;
-    --dm4: #ecb365;
+    --v1: #051f20;
+    --v2: #0b2b26;
+    --v3: #163832;
+    --v4: #235347;
+    --v5: #8eb69b;
+    --v6: #daf1de;
+    --main-font: 'JetBrains Mono', monospace;
 }
+/* Ajustes para el logo de imagen */ 
 
-html,
-body {
-    font-family: Jetbrains, monospace;
-    background-color: var(--dm1) !important;
-}
-.logo{
-    font-family: "Lobster", sans-serif;
-    font-weight: 100;
-    font-style: normal;
-}
+/* ==========================================================================
+   AJUSTES DE LOGO Y NAVEGACIÓN
+   ========================================================================== */
 
-
-p {
-    color: white;
-    font-family: Jetbrains, monospace;
-}
-.main {
-    max-width: 1000px;
-}
-
-/* grid real de posts */
-.post-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-/* responsive */
-@media (max-width: 900px) {
-    .post-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* tarjeta */
-.post-card {
-    background: #1d2021;
-    border: 1px solid #3c3836;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-    transition:
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-/* hover */
-.post-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
-}
-
-/* barra tipo ventana */
-.post-card::before {
-    content: "";
-    position: absolute;
-    top: 10px;
-    left: 14px;
-    width: 10px;
-    height: 10px;
-    /*background: #fb4934;*/
-    border-radius: 50%;
-    /*box-shadow:;*/
-    /*18px 0 #fabd2f,*/
-    /*36px 0 #b8bb26;*/
-}
-
-/* imagen */
-.post-image img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 100%;
-}
-
-/* contenido */
-.post-body {
-    padding: 1rem;
-}
-
-/* título */
-.post-body h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-/* resumen */
-.post-body p {
-    font-size: 0.9rem;
-    color: #a89984;
-}
-
-.canvas-placeholder {
-    width: 100%;
-    height: 300px;
-    border: 2px dashed #888;
-    margin-bottom: 2rem;
+.logo a {
+    font-size: 0; /* Oculta el texto plano "Kernelized" sin afectar la imagen */
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
+.logo img {
+    /* Filtro para convertir cualquier color (incluyendo negro) a blanco puro */
+    filter: brightness(0) invert(1);
+    
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.1);
+    /* Añade un brillo esmeralda al pasar el mouse */
+    filter: brightness(0) invert(1) drop-shadow(0 0 5px var(--v5));
+}
+
+html, body {
+    font-family: var(--main-font) !important;
+    background-color: var(--v1) !important;
+    color: var(--v6);
+    line-height: 1.6;
+}
+
+/* Selección de texto estilo terminal */
+::selection {
+    background: var(--v5);
+    color: var(--v1);
+}
+
+/* ==========================================================================
+   2. NAVEGACIÓN Y ESTRUCTURA (LAYOUT)
+   ========================================================================== */
+.header {
+    background-color: var(--v2);
+    border-bottom: 2px solid var(--v1);
+    padding: 15px 0;
+}
+
+/* Espaciado del contenedor principal */
+.main {
+    max-width: 1100px; /* Aumentado ligeramente para balance */
+    margin: 0 auto;
+    padding: 40px 40px; /* Aumentado el padding superior para separar de la nav */
+    background: var(--v1);
+    box-shadow: -15px 0 30px -10px rgba(0,0,0,0.5), 
+                 15px 0 30px -10px rgba(0,0,0,0.5);
+}
+
+/* Ajuste de títulos en páginas y posts (Problema de tamaño solucionado) */
+.page-header h1, .post-single .post-title {
+    font-family: var(--main-font);
+    font-size: 2.2rem !important; /* Tamaño más equilibrado */
+    color: var(--v5);
+    margin-top: 20px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+/* ==========================================================================
+   3. SECCIÓN HERO (PÁGINA PRINCIPAL)
+   ========================================================================== */
 .hero-layout {
     display: flex;
-    gap: 40px;
+    flex-wrap:wrap;
+    gap: 30px;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 40px;
-}
-
-.hero-left {
-    flex: 1;
-}
-
-.hero-right {
-    flex: 1;
-    display: flex;
     justify-content: center;
+    margin-bottom: 60px;
 }
 
-.canvas-container {
-    width: 400px;
-    height: 400px;
-    background: #fff;
+.hero-left, .hero-right {
+  flex: 1;
+  min-width: 320px;
+}
+
+@media (max-width:768px) {
+  .hero-title {
+    font-size: 60px;
+    text-align: center;
+  }
+  .terminal-window {
+    width:100%;
+    max-width:400px;
+    margin: 0 auto;
+  }
 }
 
 .hero-title {
-    font-size: 100px;
     font-family: "Lobster", sans-serif;
-    font-weight: 400;
-    font-style: normal;
+    font-size: 80px; /* Reducido ligeramente de 100px */
+    color: var(--v5);
+    margin-bottom: 20px;
 }
+
 .hero-text {
-    color: #888;
+    font-size: 0.95rem;
+    color: var(--v6);
     text-align: justify;
+    border-left: 3px solid var(--v4); /* Aportación: Indicador visual de cita */
+    padding-left: 20px;
 }
-/* .terminal-window { */
-/*     width: 450px; */
-/*     background: #d9d2c1; */
-/*     border-radius: 40px 40px 15px 15px; */
-/*     box-shadow: */
-/*     inset -5px -5px 15px rgba(0,0,0,0.2), */
-/*     10px 20px 40px rgba(0,0,0,0.5); */
-/* } */ 
+
+/* ==========================================================================
+   4. COMPONENTES: TARJETAS (CATEGORÍAS Y ARCHIVO)
+   ========================================================================== */
+.cat-grid, .grid-archive {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.cat-card, .retro-archive-card {
+    background: var(--v2) !important;
+    border: 1px solid var(--v4) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 6px 6px 0px var(--v1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+
+
+.cat-card:hover, .retro-archive-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--v5) !important;
+    box-shadow: 10px 10px 0px var(--v3);
+}
+
+/* Header de Tarjeta */
+.cat-card-header, .card-header .entry-meta{
+    background: var(--v3) !important;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--v4);
+}
+
+.cat-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--v5);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--v5);
+}
+
+/* Imagen con filtro de fósforo */
+.cat-card-body img, .card-image, .post-image img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    filter: grayscale(1) sepia(1) hue-rotate(100deg) brightness(0.7);
+    border-bottom: 1px solid var(--v4);
+}
+.post-preview-image img {
+    width: 130px !important;  /* Achicado para que no domine la sección */
+    height: 85px !important;
+    object-fit: cover;
+    border: 1px solid var(--v4);
+    filter: grayscale(1) sepia(1) hue-rotate(100deg) brightness(0.8);
+}
+.cat-card-body h3, .retro-archive-card h2, .post-preview-info h3 {
+    padding: 15px 15px 5px 15px;
+    font-size: 1.1rem;
+    color: var(--v6);
+    text-transform: uppercase;
+    margin: 0;
+}
+.entry-content, .post-preview-info p {
+    padding: 0 15px 15px 15px;
+    font-size: 0.85rem;
+    color: var(--v5);
+    text-align: justify;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   5. COMPONENTES: TERMINAL Y CÓDIGO
+   ========================================================================== */
+
 .terminal-window {
-    width: 400px;
+    width: 100%;
     height: auto;
     background: #d9d2c1; /* Color beige/hueso retro */
     border-radius: 40px 40px 15px 15px; /* Curvatura superior pronunciada como el ADM-3A */
@@ -181,7 +236,6 @@ p {
 
 }
 
-
 .terminal-header p {
     color: #555;
     font-size: 10px;
@@ -199,6 +253,7 @@ p {
   gap: 12px;
   width: 100%;
 }
+
 .terminal-body {
     background: #000;
     flex: 1;
@@ -218,6 +273,7 @@ p {
         inset -20px -20px 60px rgba(0,0,0,0.9);
 }
 
+
 .terminal-text {
     color: #33ff33;
     font-size: 11px;
@@ -226,14 +282,6 @@ p {
     z-index: 5;
     position: relative;
 }
-
-
-
-#hero-canvas {
-  width: 100%;
-  z-index: 4;
-}
-
 
 .terminal-body::after {
     content: "";
@@ -259,6 +307,7 @@ p {
     /* Ajustamos el tamaño: el reflejo ocupa todo (100%), las líneas se repiten cada 4px */
     background-size: 100% 100%, 100% 4px;
 }
+
 .side-buttons {
     display: flex;
     flex-direction: column;
@@ -291,96 +340,105 @@ p {
     top: 6px;
     border-radius: 1px;
 }
-
-/* Contenedor de Categorías */
-.categories-container {
-    margin-top: 60px;
-    padding-bottom: 40px;
+/*================latest post section 
+ ===============================================*/
+.latest-post-section {
+    margin-top: 50px;
+    padding: 20px;
+    background: var(--v2);
+    border:1px solid var(--v4);
+    box-shadow: 4px 4px 0px var(--v1);
 }
 
-.cat-section-title {
-    font-family: 'Lobster', sans-serif;
-    color: var(--dm4);
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-}
-
-.cat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-/* Tarjeta Estilo Retro/OffSec */
-.cat-card {
-    background: #d9d2c1; /* Beige retro de tu terminal */
-    border: 2px solid #b5af9a;
-    border-radius: 8px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    overflow: hidden;
-    box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
-}
-
-.cat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 10px 10px 0px var(--dm3);
-}
-
-/* Header de la tarjeta */
-.cat-card-header {
-    background: #c5beac;
-    padding: 10px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #b5af9a;
-}
-
-.cat-dot {
-    width: 10px;
-    height: 10px;
-    background: #b00; /* Rojo retro */
-    border-radius: 50%;
-}
-
-.cat-id {
-    font-family: 'Jetbrains', monospace;
-    font-size: 0.7rem;
-    color: #555;
-    font-weight: bold;
-}
-
-/* Cuerpo de la tarjeta */
-.cat-card-body {
+.terminal-card {
+    background: transparent;
+    border: none;
     padding: 0;
+    box-shadow: none;
+}
+
+.entry-meta {
+    font-size: 0.7rem;
+    color: var(--v5);
+    margin-bottom: 15px;
+    font-family: var(--main-font);
+    border-bottom: 1px solid var(--v3);
+    padding-bottom:5px;
+}
+
+.terminal-card-body {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
 }
 
-.cat-card-body img {
+.post-preview-image img {
     width: 100%;
-    height: 160px;
+    height: 100%;
     object-fit: cover;
-    filter: grayscale(20%) contrast(1.1);
-    border-bottom: 1px solid #b5af9a;
+    border: 1px solid #33ff33;
+    filter: sepia(1) hue-rotate(90deg); /* Efecto monitor verde */
 }
 
-.cat-card-body h3 {
-    padding: 15px;
-    margin: 0;
-    font-family: 'Jetbrains', monospace;
-    color: #041c32; /* Tu color oscuro principal */
-    font-size: 1.1rem;
-    text-align: center;
-    text-transform: uppercase;
+.post-preview-info {
+  flex: 1;
+  min-width: 250px;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-    .cat-grid {
-        grid-template-columns: 1fr;
-    }
+.post-preview-info h3 {
+  font-size: 1.3rem;
+  margin: 0 0 8px 0;
+  color: var(--v6)
 }
+.post-preview-info p {
+    font-size: 0.85rem;
+    color: var(--v5);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.status-blink {
+    font-size: 0.7rem;
+    color: #ff3333;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.read-more-btn {
+    background: var(--v4);
+    color: var(--v6) !important;
+    padding: 6px 15px;
+    font-size: 0.75rem;
+    border: 1px solid var(--v5);
+    transition: 0.2s;
+}
+
+.read-more-btn:hover {
+    background: var(--v5);
+    color: var(--v1) !important;
+}
+
+
+
+
+
+
+
+
+/* Estilo para bloques de código de Hugo */
+code {
+    background: var(--v2) !important;
+    color: var(--v5) !important;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: var(--v2) !important;
+    border: 1px solid var(--v3);
+    padding: 20px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+

@@ -4,8 +4,9 @@ draft = false
 tags = ["test", "blog"]
 categories = ["notes"]
 title = 'Erase una vez Windows'
+description = "desc1"
+cover.image ="/images/elf.jpg"
 +++
-![alt](/images/god.jpg)
 ## Apertura
 Esta nueva serie busca analizar windows desde las entrañas, comparandolo con su analogo en el opensource, Unix
 
