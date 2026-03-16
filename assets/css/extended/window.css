@@ -1,0 +1,37 @@
+/*.post-entry {
+    background: #1d2021;
+    border: 1px solid #3c3836;
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+*/
+/* barra superior */
+/*.post-entry::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    background: #fb4934;
+    border-radius: 50%;
+    box-shadow:
+        20px 0 #fabd2f,
+        40px 0 #b8bb26;
+}
+*/
+/* separa contenido de la barra */
+/*.post-entry .entry-header {
+    margin-top: 10px;
+}
+
+.post-entry::after {
+    content: "post";
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    font-size: 12px;
+    color: #a89984;
+}*/

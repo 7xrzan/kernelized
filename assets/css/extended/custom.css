@@ -1,0 +1,295 @@
+/* ancho del sitio */
+:root {
+    --dm1: #041c32;
+    --dm2: #04293a;
+    --dm3: #064663;
+    --dm4: #ecb365;
+}
+
+html,
+body {
+    font-family: Jetbrains, monospace;
+    background-color: var(--dm1) !important;
+}
+.logo{
+    font-family: "Lobster", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+}
+
+
+p {
+    color: white;
+    font-family: Jetbrains, monospace;
+}
+.main {
+    max-width: 1000px;
+}
+
+/* grid real de posts */
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .post-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* tarjeta */
+.post-card {
+    background: #1d2021;
+    border: 1px solid #3c3836;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* hover */
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* barra tipo ventana */
+.post-card::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    width: 10px;
+    height: 10px;
+    /*background: #fb4934;*/
+    border-radius: 50%;
+    /*box-shadow:;*/
+    /*18px 0 #fabd2f,*/
+    /*36px 0 #b8bb26;*/
+}
+
+/* imagen */
+.post-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 100%;
+}
+
+/* contenido */
+.post-body {
+    padding: 1rem;
+}
+
+/* título */
+.post-body h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* resumen */
+.post-body p {
+    font-size: 0.9rem;
+    color: #a89984;
+}
+
+.canvas-placeholder {
+    width: 100%;
+    height: 300px;
+    border: 2px dashed #888;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-layout {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.canvas-container {
+    width: 400px;
+    height: 400px;
+    background: #fff;
+}
+
+.hero-title {
+    font-size: 100px;
+    font-family: "Lobster", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.hero-text {
+    color: #888;
+    text-align: justify;
+}
+/* .terminal-window { */
+/*     width: 450px; */
+/*     background: #d9d2c1; */
+/*     border-radius: 40px 40px 15px 15px; */
+/*     box-shadow: */
+/*     inset -5px -5px 15px rgba(0,0,0,0.2), */
+/*     10px 20px 40px rgba(0,0,0,0.5); */
+/* } */ 
+.terminal-window {
+    width: 400px;
+    height: auto;
+    background: #d9d2c1; /* Color beige/hueso retro */
+    border-radius: 40px 40px 15px 15px; /* Curvatura superior pronunciada como el ADM-3A */
+    padding: 25px;
+    box-shadow: 
+        inset -5px -5px 15px rgba(0,0,0,0.2),
+        10px 20px 40px rgba(0, 0, 0, 0.5);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #b5af9a;
+    box-sizing: border-box;
+}
+
+.terminal-header {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  background: #c5beac;
+  border-radius: 10px;
+  border-bottom: 2px solid #a39d8b;
+  margin-bottom: 5px;
+
+}
+
+
+.terminal-header p {
+    color: #555;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    align-items: center;
+    margin: 0;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.terminal-body {
+    background: #000;
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 30px;
+    border: 12px solid #1a1a1a;
+    position: relative;
+    overflow: hidden;
+    /* Efecto de curvatura esférica (Sombra interna fuerte) */
+    box-shadow: 
+        inset 0 0 40px rgba(0,255,0,0.1),
+        inset 20px 20px 60px rgba(0,0,0,0.9),
+        inset -20px -20px 60px rgba(0,0,0,0.9);
+}
+
+.terminal-text {
+    color: #33ff33;
+    font-size: 11px;
+    text-shadow: 0 0 5px rgba(51, 255, 51, 0.7);
+    filter: brightness(1.1);
+    z-index: 5;
+    position: relative;
+}
+
+
+
+#hero-canvas {
+  width: 100%;
+  z-index: 4;
+}
+
+
+.terminal-body::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 10;
+    
+    /* Combinamos las líneas de escaneo y el reflejo en un solo background */
+    background: 
+        /* 1. El Reflejo (Diagonal blanca) */
+        linear-gradient(135deg, 
+            rgba(255, 255, 255, 0.20) 0%, 
+            rgba(255, 255, 255, 0.10) 20%, 
+            transparent 50%
+        ),
+        /* 2. Las líneas de escaneo (Horizontales) */
+        linear-gradient(
+            rgba(18, 16, 16, 0) 50%, 
+            rgba(0, 0, 0, 0.25) 50%
+        );
+    
+    /* Ajustamos el tamaño: el reflejo ocupa todo (100%), las líneas se repiten cada 4px */
+    background-size: 100% 100%, 100% 4px;
+}
+.side-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.side-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0px #888;
+    cursor: pointer;
+}
+
+.red-btn { background: #b00; }
+.black-btn { 
+    background: #222; 
+    position: relative; 
+}
+
+/* El señalador blanco del botón negro */
+.black-btn::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 10px;
+    background: #eee;
+    left: 9px;
+    top: 6px;
+    border-radius: 1px;
+}
+
+
